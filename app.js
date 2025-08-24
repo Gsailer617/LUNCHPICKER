@@ -325,11 +325,13 @@ class FreeLunchPicker {
         const startRotation = 0;
         const endRotation = 360 * (5 + Math.random() * 3); // 5-8 full rotations
         
-        // Calculate target angle for winner - segments now start at top (12 o'clock)
+        // Calculate target angle for winner - pointer is at top, segments start at top
         const segmentAngle = 360 / availableOptions.length;
         const winnerIndex = availableOptions.indexOf(winner);
-        const targetAngle = winnerIndex * segmentAngle + segmentAngle / 2;
-        const finalRotation = endRotation - targetAngle;
+        // Since segments start at top (index 0), we want the winner segment to end up at top
+        // The wheel spins clockwise, so we need to position the winner segment at the top
+        const targetAngle = winnerIndex * segmentAngle;
+        const finalRotation = endRotation + (360 - targetAngle);
         
         const animate = () => {
             const elapsed = Date.now() - startTime;
