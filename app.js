@@ -325,11 +325,11 @@ class FreeLunchPicker {
         const startRotation = 0;
         const endRotation = 360 * (5 + Math.random() * 3); // 5-8 full rotations
         
-        // Calculate target angle for winner
+        // Calculate target angle for winner - segments now start at top (12 o'clock)
         const segmentAngle = 360 / availableOptions.length;
         const winnerIndex = availableOptions.indexOf(winner);
         const targetAngle = winnerIndex * segmentAngle + segmentAngle / 2;
-        const finalRotation = endRotation + (360 - targetAngle);
+        const finalRotation = endRotation - targetAngle;
         
         const animate = () => {
             const elapsed = Date.now() - startTime;
@@ -420,9 +420,9 @@ class FreeLunchPicker {
         this.ctx.translate(centerX, centerY);
         this.ctx.rotate((rotation * Math.PI) / 180);
         
-        // Draw segments
+        // Draw segments - start at top (12 o'clock) where pointer is
         options.forEach((option, index) => {
-            const startAngle = index * segmentAngle;
+            const startAngle = index * segmentAngle - Math.PI / 2; // Start at top (-90 degrees)
             const endAngle = startAngle + segmentAngle;
             const color = colors[index % colors.length];
             
