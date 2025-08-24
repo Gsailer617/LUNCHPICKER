@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Lunch Picker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Free Lunch Picker</h1>
+            <p class="subtitle">Add options → Spin → Eat</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Options Management -->
+            <section class="options-panel" aria-label="Restaurant Options Management">
+                <div class="add-option-section">
+                    <h2>Add Restaurant</h2>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="restaurant-input" 
+                            placeholder="Enter restaurant name"
+                            aria-label="Restaurant name"
+                            maxlength="50"
+                        >
+                        <select id="cost-select" aria-label="Cost level">
+                            <option value="">$</option>
+                            <option value="1">$</option>
+                            <option value="2">$$</option>
+                            <option value="3">$$$</option>
+                            <option value="4">$$$$</option>
+                        </select>
+                        <button id="add-btn" type="button" aria-label="Add restaurant">Add</button>
+                    </div>
+                    <div class="validation-message" id="add-validation" aria-live="polite"></div>
+                </div>
+
+                <div class="bulk-add-section">
+                    <h3>Bulk Add</h3>
+                    <textarea 
+                        id="bulk-input" 
+                        placeholder="Paste restaurant names, comma-separated"
+                        aria-label="Bulk add restaurants"
+                        rows="3"
+                    ></textarea>
+                    <button id="bulk-add-btn" type="button">Add All</button>
+                    <div class="validation-message" id="bulk-validation" aria-live="polite"></div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Settings</h3>
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="fair-mode-toggle">
+                            <span class="toggle-slider"></span>
+                            Fair Mode
+                        </label>
+                        <small>Reduces probability for recent winners</small>
+                    </div>
+                    <div class="setting-item">
+                        <label for="budget-cap">Budget Cap:</label>
+                        <select id="budget-cap" aria-label="Maximum budget level">
+                            <option value="">No limit</option>
+                            <option value="1">$ only</option>
+                            <option value="2">$$ and below</option>
+                            <option value="3">$$$ and below</option>
+                            <option value="4">$$$$ and below</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="exclude-last-winner">
+                            <span class="toggle-slider"></span>
+                            Exclude Last Winner
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="sound-toggle">
+                            <span class="toggle-slider"></span>
+                            Sound Effects
+                        </label>
+                    </div>
+                </div>
+
+                <div class="options-list-section">
+                    <h3>Current Options (<span id="options-count">0</span>)</h3>
+                    <div class="options-list" id="options-list" role="list">
+                        <div class="empty-state" id="empty-state">
+                            <p>No restaurants added yet!</p>
+                            <button id="load-presets-btn" type="button">Load Sample Restaurants</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Spinning Wheel -->
+            <section class="wheel-panel" aria-label="Spinning Wheel">
+                <div class="wheel-container">
+                    <canvas id="wheel-canvas" width="300" height="300" aria-label="Restaurant selection wheel"></canvas>
+                    <div class="wheel-pointer"></div>
+                </div>
+                <button id="spin-btn" type="button" class="spin-button" disabled aria-label="Spin the wheel">
+                    <span class="spin-text">SPIN</span>
+                </button>
+                <div class="spin-status" id="spin-status" aria-live="polite"></div>
+                
+                <!-- Confetti Container -->
+                <div class="confetti-container" id="confetti-container"></div>
+            </section>
+
+            <!-- Right Panel: Results & History -->
+            <section class="results-panel" aria-label="Results and History">
+                <div class="winner-section">
+                    <h2>Winner</h2>
+                    <div class="winner-card" id="winner-card">
+                        <div class="no-winner">No spin yet!</div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Recent Winners</h3>
+                    <div class="history-list" id="history-list" role="list">
+                        <div class="empty-history">No history yet</div>
+                    </div>
+                    <button id="clear-history-btn" type="button" class="secondary-btn">Clear History</button>
+                </div>
+
+                <div class="data-management">
+                    <h3>Data Management</h3>
+                    <div class="data-buttons">
+                        <button id="export-btn" type="button" class="secondary-btn">Export Data</button>
+                        <label for="import-file" class="import-btn secondary-btn">
+                            Import Data
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                        </label>
+                        <button id="clear-all-btn" type="button" class="danger-btn">Clear All Data</button>
+                    </div>
+                    <div class="validation-message" id="import-validation" aria-live="polite"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
