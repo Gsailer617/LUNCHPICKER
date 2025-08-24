@@ -1,0 +1,105 @@
+Here’s a clean, copy-paste one-shot prompt you can drop into Replit’s “Create with AI” to build the app.
+
+⸻
+
+Build a “Free Lunch Picker” web app
+
+Goal
+
+Make a simple, fun web app where my team enters lunch options and the app randomly selects a restaurant with a spinning/roulette animation. It should work great on phones and desktops.
+
+Stack
+	•	Frontend: Vanilla HTML + CSS + JavaScript (no frameworks)
+	•	Persistence: localStorage (no backend)
+	•	Optional export/import: JSON file download/upload
+
+Core Features
+	1.	Add options UI
+	•	Text input with “Add” button to append a restaurant to the list.
+	•	Each item shows: name + delete (🗑) button.
+	•	Allow pasting a comma-separated list to bulk-add.
+	2.	Spin to pick
+	•	Big “SPIN” button triggers a wheel/roulette animation (CSS/Canvas or SVG).
+	•	Wheel segments labeled with the current options.
+	•	Result highlighted with confetti burst and “Winner: X”.
+	3.	History & fairness
+	•	“Recent winners” list showing the last 10 results with timestamps.
+	•	Toggle Fair Mode: reduce probability for options that have won recently.
+	•	Implementation: weight = 1 / (1 + wins_in_last_10)
+	•	Use weighted random when Fair Mode is on; uniform random when off.
+	4.	Filters / constraints (optional toggles)
+	•	Budget cap: a numeric field; each option may have an optional $$ (1–4) tag. When set, only include options with cost ≤ cap.
+	•	Exclude last winner: checkbox to temporarily remove the most recent winner from the next spin.
+	5.	Persistence
+	•	Automatically save: options list, Fair Mode setting, budget cap, and history to localStorage.
+	•	Export: download a JSON file of all data.
+	•	Import: upload a JSON file to restore data (validate structure).
+	6.	Quick start presets
+	•	A few example restaurants shown on first load if list is empty (can be cleared).
+	7.	Accessibility & UX
+	•	Mobile-first responsive layout.
+	•	Keyboard accessible (Enter to add; Space/Enter to spin).
+	•	Clear empty-state messages and inline validation (no blank names, no duplicates).
+
+UI Layout (simple and clean)
+	•	Header: “Free Lunch Picker” + small subtitle “Add options → Spin → Eat.”
+	•	Left/top panel:
+	•	Add Option input + “Add” button
+	•	Bulk add text area (“Paste names, comma-separated”) + “Add All”
+	•	Settings: Fair Mode toggle, Budget cap (1–4), Exclude last winner toggle
+	•	Options list: scrollable chips/cards with name + 🗑
+	•	Center: Roulette wheel + SPIN button beneath
+	•	Right/bottom panel:
+	•	“Winner” card (shows last result large)
+	•	“Recent Winners” list (10 items, newest first)
+	•	Export/Import buttons
+
+Files & Structure
+	•	/index.html – semantic markup with regions described above
+	•	/styles.css – modern, minimal styling; wheel looks lively; confetti animation
+	•	/app.js – all logic (state, wheel drawing/spin, weighted random, persistence)
+	•	/assets/ – optional confetti SVG or tiny sound effect for win (muted by default)
+
+Implementation Details
+	•	Weighted random (Fair Mode):
+	•	Track winCounts[name] over the last N=10 results.
+	•	Compute weight = 1 / (1 + winCounts[name]).
+	•	Normalize weights and sample via cumulative distribution.
+	•	Wheel rendering:
+	•	Use <canvas> or SVG.
+	•	Evenly divide circle by number of options.
+	•	Randomize spin duration (e.g., 3–5s) and rotations (e.g., 5–8 turns).
+	•	Compute final angle to land exactly on selected option.
+	•	Snap to segment; flash winning segment and show confetti.
+	•	Validation:
+	•	Prevent empty and duplicate names (case-insensitive).
+	•	If no options, disable SPIN and show tooltip.
+	•	Export/Import schema (JSON):
+
+{
+  "options": [
+    { "name": "Chipotle", "cost": 2 },
+    { "name": "Thai Place", "cost": 3 }
+  ],
+  "history": [
+    { "name": "Chipotle", "timestamp": "2025-08-23T16:20:00Z" }
+  ],
+  "settings": {
+    "fairMode": true,
+    "budgetCap": 3,
+    "excludeLastWinner": false
+  }
+}
+
+
+	•	Tiny celebratory sound with a mute/unmute toggle (default muted).
+
+Acceptance Criteria
+	•	I can add single or multiple restaurants, see them on the wheel, and delete them.
+	•	Pressing SPIN animates the wheel and selects a winner reliably.
+	•	Fair Mode visibly reduces repeats over time.
+	•	History shows last 10 winners with timestamps.
+	•	Data persists across reloads; export/import works.
+	•	Works well on mobile and desktop.
+
+Please generate the full project with clean, commented code and a short README (how to run, how Fair Mode works).
